@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sara Dangal | Future Lawyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root {
+    --bg: #0a0610;
+    --bg2: #0f0a18;
+    --bg3: #130d1f;
+    --pink: #f0a6ca;
+    --pink2: #e879a0;
+    --purple: #b48be4;
+    --purple2: #7c3aed;
+    --lavender: #d4b8f0;
+    --rose: #fbc4d4;
+    --glow-pink: rgba(240,166,202,0.35);
+    --glow-purple: rgba(180,139,228,0.3);
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --text: #f0e8f8;
+    --text-muted: #9d8baf;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--pink);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, background 0.3s;
+    box-shadow: 0 0 12px var(--pink), 0 0 24px var(--glow-pink);
+  }
+  #cursor-trail {
+    width: 36px; height: 36px;
+    border: 1px solid var(--purple);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.18s ease;
+    opacity: 0.5;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    z-index: 10000;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    background: linear-gradient(135deg, var(--pink), var(--purple), var(--rose));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: loaderPulse 1.5s ease-in-out infinite;
+  }
+  .loader-bar {
+    margin-top: 1.5rem;
+    width: 180px; height: 1px;
+    background: var(--glass-border);
+    overflow: hidden;
+  }
+  .loader-bar::after {
+    content: '';
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    animation: loaderFill 1.8s ease forwards;
+  }
+  @keyframes loaderPulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+  @keyframes loaderFill { from{width:0} to{width:100%} }
+
+  /* ── PARTICLES ── */
+  #particles {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main { position: relative; z-index: 1; }
+
+  section {
+    min-height: 100vh;
+    padding: 6rem 2rem;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    text-align: center;
+    padding-top: 4rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(124,58,237,0.12) 0%, transparent 70%);
+  }
+
+  .hero-img-wrap {
+    position: relative;
+    width: 200px; height: 200px;
+    margin: 0 auto 2.5rem;
+    animation: heroFadeIn 1.2s ease forwards;
+    opacity: 0;
+  }
+  .hero-img-wrap::before {
+    content: '';
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(var(--pink), var(--purple), var(--lavender), var(--pink));
+    animation: spin 6s linear infinite;
+    z-index: -1;
+  }
+  .hero-img-wrap::after {
+    content: '';
+    position: absolute; inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(transparent 60%, var(--pink2) 70%, transparent 80%);
+    animation: spin 10s linear infinite reverse;
+    z-index: -2;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg);
+    position: relative; z-index: 1;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--pink) 40%, var(--purple) 80%, var(--lavender) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: heroFadeIn 1.4s 0.3s ease forwards;
+    opacity: 0;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(0.85rem, 2.2vw, 1rem);
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    animation: heroFadeIn 1.4s 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .typewriter-wrap {
+    min-height: 1.8rem;
+    margin-bottom: 2.5rem;
+    animation: heroFadeIn 1.4s 0.8s ease forwards;
+    opacity: 0;
+  }
+  #typewriter {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-style: italic;
+    color: var(--lavender);
+    border-right: 2px solid var(--pink);
+    padding-right: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .hero-intro {
+    max-width: 520px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0 auto 3rem;
+    animation: heroFadeIn 1.4s 1s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    padding: 0.85rem 2.8rem;
+    border: 1px solid var(--pink);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    text-decoration: none;
+    background: transparent;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s, box-shadow 0.4s;
+    animation: heroFadeIn 1.4s 1.2s ease forwards;
+    opacity: 0;
+  }
+  .hero-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--pink2), var(--purple2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  .hero-btn:hover { color: #fff; box-shadow: 0 0 30px var(--glow-pink); }
+  .hero-btn:hover::before { transform: scaleX(1); }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    margin: 0 auto 3.5rem;
+    box-shadow: 0 0 12px var(--glow-pink);
+  }
+
+  /* ── GLASS CARD ── */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* ── ABOUT SECTION ── */
+  #about {
+    background: radial-gradient(ellipse 70% 50% at 30% 60%, rgba(240,166,202,0.06) 0%, transparent 60%);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    max-width: 960px;
+    width: 100%;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    aspect-ratio: 4/5;
+    display: block;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 40px rgba(240,166,202,0.12);
+  }
+  .about-img-deco {
+    position: absolute;
+    bottom: -16px; right: -16px;
+    width: 80%; height: 80%;
+    border: 1px solid rgba(180,139,228,0.2);
+    border-radius: 20px;
+    z-index: -1;
+  }
+  .about-content { padding: 1rem; }
+  .about-content p {
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-content p strong {
+    color: var(--pink);
+    font-weight: 500;
+  }
+  .about-tag {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border: 1px solid rgba(240,166,202,0.25);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--pink);
+    margin: 0.3rem 0.2rem;
+    text-transform: uppercase;
+  }
+
+  /* ── SKILLS SECTION ── */
+  #skills {
+    background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(124,58,237,0.08) 0%, transparent 60%);
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    width: 100%;
+  }
+  .skill-card {
+    padding: 1.8rem 2rem;
+    border-radius: 18px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 30px var(--glow-purple);
+  }
+  .skill-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .skill-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--lavender);
+    margin-bottom: 0.5rem;
+  }
+  .skill-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .skill-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 8px var(--glow-pink);
+  }
+
+  /* ── MEMORIES SECTION ── */
+  #memories {
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(240,166,202,0.05) 0%, transparent 70%);
+  }
+  .memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    width: 100%;
+  }
+  .memory-card {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .memory-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(240,166,202,0.2);
+  }
+  .memory-card img {
+    width: 100%; aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .memory-card:hover img { transform: scale(1.08); }
+  .memory-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,6,16,0.9) 0%, transparent 55%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.4rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .memory-card:hover .memory-overlay { opacity: 1; }
+  .memory-caption {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--rose);
+    line-height: 1.4;
+  }
+  .memory-year {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+  .memory-always {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-end;
+    padding: 1rem;
+  }
+  .memory-label {
+    background: rgba(240,166,202,0.15);
+    border: 1px solid rgba(240,166,202,0.2);
+    border-radius: 8px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.72rem;
+    color: var(--pink);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── DREAMS SECTION ── */
+  #dreams {
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(124,58,237,0.1) 0%, transparent 65%);
+  }
+  .dreams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 960px;
+    width: 100%;
+  }
+  .dream-card {
+    padding: 2.2rem 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.35s, box-shadow 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .dream-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(240,166,202,0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .dream-card:hover { transform: translateY(-8px); box-shadow: 0 0 40px var(--glow-purple); }
+  .dream-card:hover::before { opacity: 1; }
+  .dream-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .dream-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--lavender);
+    margin-bottom: 0.6rem;
+  }
+  .dream-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── QUOTES ── */
+  #quotes {
+    min-height: auto;
+    padding: 4rem 2rem;
+    background: transparent;
+  }
+  .quote-container {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+  }
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 0.5;
+    color: var(--pink);
+    opacity: 0.3;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--lavender);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .quote-author {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .quote-dots {
+    display: flex; gap: 0.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .q-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--glass-border);
+    cursor: none;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .q-dot.active { background: var(--pink); transform: scale(1.3); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(240,166,202,0.07) 0%, transparent 65%);
+    padding-bottom: 10rem;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    max-width: 900px;
+    width: 100%;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--lavender);
+    margin-bottom: 1rem;
+  }
+  .contact-info p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .contact-link:hover {
+    background: rgba(240,166,202,0.06);
+    transform: translateX(6px);
+    box-shadow: 0 0 20px rgba(240,166,202,0.08);
+  }
+  .contact-link i { font-size: 1.1rem; color: var(--pink); width: 20px; }
+  .contact-link span { font-size: 0.88rem; color: var(--text-muted); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { position: relative; }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(240,166,202,0.4);
+    box-shadow: 0 0 20px rgba(240,166,202,0.08);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--text-muted); }
+  .form-group textarea { min-height: 120px; }
+
+  .form-btn {
+    padding: 0.9rem;
+    border: 1px solid var(--pink);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--pink);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.4s, color 0.4s, box-shadow 0.4s;
+  }
+  .form-btn:hover {
+    background: linear-gradient(135deg, var(--pink2), var(--purple2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 0 30px var(--glow-pink);
+  }
+
+  /* ── FOOTER NAV ── */
+  #footer-nav {
+    position: fixed;
+    bottom: 1.8rem; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(10,6,16,0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(240,166,202,0.15);
+    border-radius: 60px;
+    padding: 0.7rem 1.5rem;
+    display: flex; gap: 0.3rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 30px rgba(240,166,202,0.06);
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    cursor: none;
+    transition: background 0.3s;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-family: var(--font-body);
+  }
+  .nav-item i { font-size: 1rem; transition: color 0.3s; }
+  .nav-item:hover, .nav-item.active {
+    background: rgba(240,166,202,0.08);
+    color: var(--pink);
+  }
+  .nav-item:hover i, .nav-item.active i { color: var(--pink); }
+  #about-nav-btn { cursor: none; }
+
+  /* ── MODAL ── */
+  #modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(5,3,10,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+    padding: 2rem;
+  }
+  #modal-overlay.open { opacity: 1; visibility: visible; }
+  .modal-card {
+    max-width: 480px; width: 100%;
+    padding: 2.5rem;
+    border-radius: 24px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.8);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    background: rgba(20,12,32,0.9);
+    border: 1px solid rgba(240,166,202,0.15);
+    box-shadow: 0 0 60px rgba(240,166,202,0.08);
+  }
+  #modal-overlay.open .modal-card { transform: scale(1); }
+
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: none; border: none;
+    color: var(--text-muted); font-size: 1.1rem;
+    cursor: none; transition: color 0.3s;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { color: var(--pink); background: rgba(240,166,202,0.08); }
+
+  .modal-img {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(240,166,202,0.3);
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 0 30px var(--glow-pink);
+    display: block;
+  }
+  .modal-name {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3rem;
+  }
+  .modal-role {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .modal-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--lavender);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  /* COUNTER */
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .counter-cell {
+    background: rgba(240,166,202,0.05);
+    border: 1px solid rgba(240,166,202,0.1);
+    border-radius: 10px;
+    padding: 0.7rem 0.3rem;
+  }
+  .counter-num {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--pink);
+    display: block;
+    line-height: 1;
+  }
+  .counter-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.3rem;
+  }
+  .modal-birthday {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+  }
+  .modal-birthday span { color: var(--pink); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+  .reveal-delay-4 { transition-delay: 0.6s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-wrap { max-width: 280px; margin: 0 auto; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .counter-grid { grid-template-columns: repeat(3,1fr); }
+    .counter-grid .counter-cell:nth-child(4),
+    .counter-grid .counter-cell:nth-child(5) { grid-column: span 1; }
+    .nav-item span { display: none; }
+    .nav-item { padding: 0.5rem 0.75rem; }
+    #footer-nav { gap: 0; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 5rem 1.2rem; }
+    .dreams-grid { grid-template-columns: 1fr 1fr; }
+    .memories-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">Sara Dangal</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- MODAL -->
+<div id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-card glass">
+    <button class="modal-close" id="modal-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    <img src="profile.png" alt="Sara Dangol" class="modal-img" onerror="this.src='https://ui-avatars.com/api/?name=Sara+Dangol&background=2a1040&color=f0a6ca&size=110'"/>
+    <div class="modal-name">Sara Dangol</div>
+    <div class="modal-role">Future Lawyer · Reader · Dreamer</div>
+    <p class="modal-text">
+      🌙 My dream is to become a great lawyer and serve my nation.<br>
+      I want to help people, stand for justice,<br>
+      and make a difference in the world.
+    </p>
+    <div class="counter-grid">
+      <div class="counter-cell"><span class="counter-num" id="c-years">0</span><span class="counter-label">Years</span></div>
+      <div class="counter-cell"><span class="counter-num" id="c-days">0</span><span class="counter-label">Days</span></div>
+      <div class="counter-cell"><span class="counter-num" id="c-hours">0</span><span class="counter-label">Hours</span></div>
+      <div class="counter-cell"><span class="counter-num" id="c-mins">0</span><span class="counter-label">Mins</span></div>
+      <div class="counter-cell"><span class="counter-num" id="c-secs">0</span><span class="counter-label">Secs</span></div>
+    </div>
+    <div class="modal-birthday">🎂 Born on <span>January 25, 2011</span></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-img-wrap">
+      <img src="profile.png" alt="Sara Dangal" class="hero-img" onerror="this.src='https://ui-avatars.com/api/?name=Sara+Dangol&background=1a0a2e&color=f0a6ca&size=200'"/>
+    </div>
+    <h1 class="hero-name">Sara Dangal</h1>
+    <p class="hero-subtitle">Grade 10 Student &nbsp;·&nbsp; Kathmandu, Nepal</p>
+    <div class="typewriter-wrap"><span id="typewriter"></span></div>
+    <p class="hero-intro">
+      A curious soul with a passion for justice, books, and endless dreaming.
+      I believe in growing every day, being kind always, and chasing every dream with discipline and grace.
+    </p>
+    <a href="#about-section" class="hero-btn">Explore My World</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about-section">
+    <h2 class="section-title reveal">About Me</h2>
+    <div class="section-line reveal"></div>
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="aboutmephoto.png" alt="Sara" class="about-img" onerror="this.src='https://ui-avatars.com/api/?name=Sara&background=1a0a2e&color=f0a6ca&size=400'"/>
+        <div class="about-img-deco"></div>
+      </div>
+      <div class="about-content reveal reveal-delay-1">
+        <p>I am <strong>Sara Dangal</strong>, a Grade 10 student full of curiosity and quiet determination.</p>
+        <p>I am <strong>kind, curious, and determined</strong> — always eager to learn something new and help those around me.</p>
+        <p>I love helping others and believe that every person deserves someone in their corner.</p>
+        <p>I live by three core values: <strong>growth, discipline, and kindness</strong> — they guide everything I do.</p>
+        <p>My greatest goal is to <strong>become a lawyer</strong> and serve my nation with integrity and courage.</p>
+        <div style="margin-top:1.5rem">
+          <span class="about-tag">Future Lawyer</span>
+          <span class="about-tag">Dreamer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title reveal">My Skills</h2>
+    <div class="section-line reveal"></div>
+    <div class="skills-grid">
+      <div class="skill-card glass reveal">
+        <div class="skill-icon">🗣️</div>
+        <div class="skill-name">Communication</div>
+        <div class="skill-desc">Expressing ideas clearly and listening deeply — the foundation of every great advocate.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+      </div>
+      <div class="skill-card glass reveal reveal-delay-1">
+        <div class="skill-icon">📖</div>
+        <div class="skill-name">Reading & Understanding</div>
+        <div class="skill-desc">A deep love for books and the art of absorbing knowledge with patience and insight.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+      </div>
+      <div class="skill-card glass reveal reveal-delay-2">
+        <div class="skill-icon">⏰</div>
+        <div class="skill-name">Time Management</div>
+        <div class="skill-desc">Balancing studies, dreams and life with focus and intentional discipline every day.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
+      </div>
+      <div class="skill-card glass reveal reveal-delay-3">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Discipline</div>
+        <div class="skill-desc">Showing up consistently, even when it is hard — the quiet superpower behind every success.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
+      </div>
+      <div class="skill-card glass reveal reveal-delay-4">
+        <div class="skill-icon">🌸</div>
+        <div class="skill-name">Creativity</div>
+        <div class="skill-desc">Seeing the world differently, finding beauty in ideas, and giving life to imagination.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIES -->
+  <section id="memories">
+    <h2 class="section-title reveal">Memories</h2>
+    <div class="section-line reveal"></div>
+    <div class="memories-grid">
+      <div class="memory-card glass reveal">
+        <img src="rice.png" alt="Rice Feeding Ceremony" onerror="this.src='https://placehold.co/300x375/1a0a2e/f0a6ca?text=Rice+Ceremony'"/>
+        <div class="memory-always"><span class="memory-label">✨ Memory</span></div>
+        <div class="memory-overlay">
+          <div class="memory-caption">First Rice Feeding Ceremony 🍚</div>
+          <div class="memory-year">6 Months Old &nbsp;·&nbsp; 2011</div>
+        </div>
+      </div>
+      <div class="memory-card glass reveal reveal-delay-1">
+        <img src="golu.png" alt="Childhood memory" onerror="this.src='https://placehold.co/300x375/1a0a2e/b48be4?text=Golu+Memory'"/>
+        <div class="memory-always"><span class="memory-label">🌸 Childhood</span></div>
+        <div class="memory-overlay">
+          <div class="memory-caption">Sweet childhood days 🌸</div>
+          <div class="memory-year">Precious Moments</div>
+        </div>
+      </div>
+      <div class="memory-card glass reveal reveal-delay-2">
+        <img src="chasmis.png" alt="School memory" onerror="this.src='https://placehold.co/300x375/1a0a2e/d4b8f0?text=Chasmis+Memory'"/>
+        <div class="memory-always"><span class="memory-label">📚 School Life</span></div>
+        <div class="memory-overlay">
+          <div class="memory-caption">Growing up & glowing up ✨</div>
+          <div class="memory-year">School Days</div>
+        </div>
+      </div>
+      <div class="memory-card glass reveal reveal-delay-3">
+        <img src="dreamer.png" alt="Dreamer" onerror="this.src='https://placehold.co/300x375/1a0a2e/fbc4d4?text=Dreamer'"/>
+        <div class="memory-always"><span class="memory-label">🌙 Dreamer</span></div>
+        <div class="memory-overlay">
+          <div class="memory-caption">Always the dreamer 🌙</div>
+          <div class="memory-year">Forever a Dreamer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section id="quotes">
+    <div class="quote-container">
+      <span class="quote-mark">"</span>
+      <p class="quote-text" id="quote-text"></p>
+      <p class="quote-author" id="quote-author"></p>
+      <div class="quote-dots" id="quote-dots"></div>
+    </div>
+  </section>
+
+  <!-- DREAMS -->
+  <section id="dreams">
+    <h2 class="section-title reveal">My Dreams</h2>
+    <div class="section-line reveal"></div>
+    <div class="dreams-grid">
+      <div class="dream-card glass reveal">
+        <div class="dream-icon">⚖️</div>
+        <div class="dream-title">Become a Lawyer</div>
+        <div class="dream-desc">To stand for justice, defend the voiceless, and serve my nation with law and integrity.</div>
+      </div>
+      <div class="dream-card glass reveal reveal-delay-1">
+        <div class="dream-icon">✈️</div>
+        <div class="dream-title">Travel the World</div>
+        <div class="dream-desc">To explore every corner of this beautiful planet and see all the wonders it holds.</div>
+      </div>
+      <div class="dream-card glass reveal reveal-delay-2">
+        <div class="dream-icon">📝</div>
+        <div class="dream-title">Write a Book</div>
+        <div class="dream-desc">To put my stories, thoughts, and dreams into words that may inspire someone, someday.</div>
+      </div>
+      <div class="dream-card glass reveal reveal-delay-3">
+        <div class="dream-icon">🤝</div>
+        <div class="dream-title">Help the Poor</div>
+        <div class="dream-desc">To use my knowledge and privilege to uplift those who need it most. Kindness in action.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title reveal">Say Hello</h2>
+    <div class="section-line reveal"></div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Let's Connect 🌸</h3>
+        <p>Whether you want to say hi, share a book recommendation, or just send good vibes — I'd love to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:saradangol13@gmail.com" class="contact-link glass">
+            <i class="fas fa-envelope"></i>
+            <span>saradangol13@gmail.com</span>
+          </a>
+          <a href="https://www.instagram.com/fs.sienna_" target="_blank" class="contact-link glass">
+            <i class="fab fa-instagram"></i>
+            <span>@fs.sienna_</span>
+          </a>
+          <a href="https://www.facebook.com/Sara.Dangal.14" target="_blank" class="contact-link glass">
+            <i class="fab fa-facebook"></i>
+            <span>Sara Dangal</span>
+          </a>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="contact-form glass" style="padding:2rem;border-radius:20px;">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" />
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Your Message ✨"></textarea>
+          </div>
+          <button class="form-btn" onclick="handleForm(this)">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER NAV -->
+<nav id="footer-nav">
+  <a href="#" class="nav-item" id="about-nav-btn" onclick="openModal(event)">
+    <i class="fas fa-user"></i><span>About Me</span>
+  </a>
+  <a href="#skills" class="nav-item">
+    <i class="fas fa-star"></i><span>Skills</span>
+  </a>
+  <a href="#memories" class="nav-item">
+    <i class="fas fa-images"></i><span>Memories</span>
+  </a>
+  <a href="#dreams" class="nav-item">
+    <i class="fas fa-moon"></i><span>Dreams</span>
+  </a>
+  <a href="#contact" class="nav-item">
+    <i class="fas fa-heart"></i><span>Contact</span>
+  </a>
+</nav>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1900);
+});
+
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const trail  = document.getElementById('cursor-trail');
+let mx=0, my=0, tx=0, ty=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animTrail(){
+  tx+=(mx-tx)*0.12; ty+=(my-ty)*0.12;
+  trail.style.left=tx+'px'; trail.style.top=ty+'px';
+  requestAnimationFrame(animTrail);
+})();
+
+/* ── PARTICLES ── */
+const pContainer = document.getElementById('particles');
+const colors = ['var(--pink)','var(--purple)','var(--lavender)','var(--rose)'];
+for(let i=0;i<50;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const s = Math.random()*4+1;
+  p.style.cssText = `
+    width:${s}px; height:${s}px;
+    left:${Math.random()*100}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${Math.random()*15+10}s;
+    animation-delay:${Math.random()*10}s;
+    filter:blur(${Math.random()<0.3?1:0}px);
+    box-shadow:0 0 ${s*2}px currentColor;
+  `;
+  pContainer.appendChild(p);
+}
+
+/* ── TYPEWRITER ── */
+const phrases = ['Future Lawyer 🌙', 'Avid Reader 📖', 'Dreamer ✨', 'Kind Soul 🌸', 'Justice Seeker ⚖️'];
+let pIdx=0, cIdx=0, deleting=false;
+const el = document.getElementById('typewriter');
+function type(){
+  const phrase = phrases[pIdx];
+  if(deleting){ el.textContent=phrase.substring(0,--cIdx); }
+  else { el.textContent=phrase.substring(0,++cIdx); }
+  if(!deleting && cIdx===phrase.length){ setTimeout(()=>{deleting=true;},2000); }
+  if(deleting && cIdx===0){ deleting=false; pIdx=(pIdx+1)%phrases.length; }
+  setTimeout(type, deleting?50:100);
+}
+setTimeout(type, 2200);
+
+/* ── QUOTES ── */
+const quotes = [
+  { text: "The first duty of a lawyer is to keep his clients from unnecessary law suits.", author: "— E. Joseph Cossman" },
+  { text: "Not all readers become leaders, but all leaders must be readers.", author: "— Harry S. Truman" },
+  { text: "She is clothed with strength and dignity, and she laughs without fear of the future.", author: "— Proverbs 31:25" },
+  { text: "The secret of getting ahead is getting started.", author: "— Mark Twain" },
+  { text: "She believed she could, so she did.", author: "— R.S. Grey" },
+];
+let qIdx = 0;
+function renderQuote(){
+  document.getElementById('quote-text').style.opacity=0;
+  document.getElementById('quote-author').style.opacity=0;
+  setTimeout(()=>{
+    document.getElementById('quote-text').textContent = quotes[qIdx].text;
+    document.getElementById('quote-author').textContent = quotes[qIdx].author;
+    document.getElementById('quote-text').style.transition='opacity 0.6s';
+    document.getElementById('quote-author').style.transition='opacity 0.6s 0.2s';
+    document.getElementById('quote-text').style.opacity=1;
+    document.getElementById('quote-author').style.opacity=1;
+    document.querySelectorAll('.q-dot').forEach((d,i)=>d.classList.toggle('active',i===qIdx));
+  },300);
+}
+const dotsEl = document.getElementById('quote-dots');
+quotes.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='q-dot'+(i===0?' active':'');
+  d.onclick=()=>{ qIdx=i; renderQuote(); };
+  dotsEl.appendChild(d);
+});
+renderQuote();
+setInterval(()=>{ qIdx=(qIdx+1)%quotes.length; renderQuote(); }, 5000);
+
+/* ── MODAL ── */
+function openModal(e){ if(e){e.preventDefault();} document.getElementById('modal-overlay').classList.add('open'); startCounter(); }
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('open'); if(counterInt) clearInterval(counterInt); }
+document.getElementById('modal-close').onclick = closeModal;
+document.getElementById('modal-overlay').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
+
+let counterInt = null;
+function startCounter(){
+  const birth = new Date('2011-01-25T00:00:00');
+  function update(){
+    const now = new Date();
+    const diff = now - birth;
+    const totalSecs = Math.floor(diff/1000);
+    const years = Math.floor(diff/(1000*60*60*24*365.25));
+    const days  = Math.floor((diff%(1000*60*60*24*365.25))/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const mins  = Math.floor((diff%(1000*60*60))/(1000*60));
+    const secs  = Math.floor((diff%(1000*60))/1000);
+    document.getElementById('c-years').textContent = years;
+    document.getElementById('c-days').textContent  = String(days).padStart(3,'0');
+    document.getElementById('c-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('c-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('c-secs').textContent  = String(secs).padStart(2,'0');
+  }
+  update();
+  counterInt = setInterval(update,1000);
+}
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{ threshold:0.12 });
+reveals.forEach(r=>observer.observe(r));
+
+/* ── SKILL BARS ── */
+const barObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar').forEach(b=>{
+        setTimeout(()=>{ b.style.width = b.dataset.width+'%'; },200);
+      });
+    }
+  });
+},{ threshold:0.3 });
+document.querySelectorAll('.skills-grid').forEach(s=>barObserver.observe(s));
+
+/* ── ACTIVE NAV ── */
+const sections = ['about-section','skills','memories','dreams','contact'];
+const navItems = document.querySelectorAll('#footer-nav .nav-item:not(#about-nav-btn)');
+window.addEventListener('scroll',()=>{
+  let current = '';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop-200) current=id;
+  });
+  navItems.forEach((n,i)=>{
+    n.classList.toggle('active', sections[i+1]===current || (i===0 && current==='about-section'));
+  });
+});
+
+/* ── CONTACT FORM ── */
+function handleForm(btn){
+  btn.textContent = '✨ Sent!';
+  btn.style.background = 'linear-gradient(135deg,var(--pink2),var(--purple2))';
+  btn.style.color = '#fff';
+  btn.style.borderColor = 'transparent';
+  setTimeout(()=>{ btn.textContent='Send Message'; btn.style.background=''; btn.style.color=''; btn.style.borderColor=''; },3000);
+}
+</script>
+</body>
+</html>
